@@ -1,0 +1,175 @@
+/* ================================
+   Hero Section Styling
+=================================== */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* text left, image right */
+  text-align: left;
+
+  height: 100vh;
+  padding: 0 2rem;
+
+  background: linear-gradient(135deg, #eef2ff 0%, #f9fafb 50%, #e0f2fe 100%);
+}
+
+/* Content Section */
+.hero-content {
+  max-width: 720px;        /* a bit wider so the long line fits */
+  padding: 2rem;
+  margin-left: 4rem;
+  flex: 1;
+}
+
+/* Image container */
+.hero-image {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Profile Photo */
+.profile-photo {
+  width: 320px;                 
+  height: 320px;
+  border-radius: 50%;           
+  object-fit: cover;            
+  position: relative;
+  z-index: 1;
+
+  /* Blue aura glow (static, no change on hover) */
+  box-shadow: 
+    0 0 18px rgba(37, 99, 235, 0.6),
+    0 0 28px rgba(37, 99, 235, 0.4);
+
+  transition: transform 0.35s ease-in-out; /* only scale changes */
+}
+
+/* Hover effect: only scale */
+.profile-photo:hover {
+  transform: scale(1.02); /* subtle zoom */
+}
+
+
+/* Title with typing effect */
+.hero-title {
+  font-size: clamp(2.2rem, 6vw, 3rem); /* responsive size to keep one line */
+  font-weight: 800;
+  margin-bottom: 1rem;
+
+  line-height: 1.2;
+  white-space: nowrap;               /* keep on one line on larger screens */
+  overflow: visible;                 /* never clip the last character */
+  display: inline-block;             /* size to content for safer rendering */
+  padding-right: 0.35ch;             /* tiny buffer so the last char isn't clipped */
+
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtitle / Description */
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: #475569;
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+
+/* Button container */
+.hero-buttons {
+  display: flex;
+  gap: 1.25rem;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+/* Generic Button */
+.btn {
+  padding: 0.85rem 1.75rem;
+  border-radius: 10px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+}
+
+/* Primary Button */
+.btn.primary {
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+/* Secondary Button */
+.btn.secondary {
+  background-color: white;
+  color: #2563eb;
+  border: 2px solid #2563eb;
+}
+
+.btn.secondary:hover {
+  background-color: #f0f9ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+/* ================================
+   Responsive Design
+=================================== */
+@media (max-width: 1024px) {
+  .hero {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    height: auto;
+    padding: 4rem 2rem;
+  }
+
+  .hero-content {
+    margin-left: 0;
+    text-align: center;
+    max-width: 760px; /* center layout on tablets */
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-image {
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    white-space: normal; /* allow wrapping on tablets/phones if needed */
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: clamp(1.8rem, 8vw, 2rem);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .profile-photo {
+    width: 260px;  /* slightly smaller for mobile */
+    height: 260px;
+  }
+}
